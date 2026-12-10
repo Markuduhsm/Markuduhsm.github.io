@@ -1,0 +1,252 @@
+/* ==========================================================
+   Mobile First: базовые правила написаны для смартфонов
+   (портретный режим). Правила для планшетов и десктопов
+   подключаются ниже через Media Query.
+   ========================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.5;
+  color: #222;
+  background-color: #f4f6f4;
+}
+
+/* Контейнер: на смартфоне занимает 100% ширины экрана */
+.container {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+/* ---------- Шапка ---------- */
+#site-header {
+  background-color: #2e7d32;
+  color: #fff;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+#site-header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.site-title {
+  margin: 0;
+  font-size: 20px;
+}
+
+.logo {
+  display: block;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  margin-left: 12px;
+}
+
+/* ---------- Меню: на смартфоне вертикальным списком ---------- */
+#main-menu {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.menu-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background-color: #66bb6a;
+}
+
+.menu-list li {
+  margin: 0;
+  border-bottom: 1px solid #81c784;
+}
+
+.menu-link {
+  display: block;
+  padding: 12px 16px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.menu-link:hover {
+  background-color: #43a047;
+}
+
+/* ---------- Содержимое ----------
+   Секции выстроены в колонку (Flex Box), порядок задаётся через order.
+   В HTML: список ссылок, форма, таблица.
+   На смартфоне: таблица выводится визуально выше списка ссылок. */
+#content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding-top: 8px;
+  padding-bottom: 24px;
+  background-color: #fff;
+}
+
+.section-table {
+  order: 1;
+}
+
+.section-links {
+  order: 2;
+}
+
+.section-form {
+  order: 3;
+}
+
+.section-title {
+  margin-top: 24px;
+  font-size: 22px;
+  border-bottom: 2px solid #66bb6a;
+}
+
+ul,
+ol {
+  padding-left: 24px;
+}
+
+/* ---------- Таблица ---------- */
+.table-wrap,
+.map-wrap {
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.data-table caption {
+  padding: 8px;
+  text-align: left;
+  font-style: italic;
+}
+
+.data-table th,
+.data-table td {
+  padding: 6px 8px;
+  border: 1px solid #a5d6a7;
+  text-align: left;
+}
+
+.data-table th {
+  background-color: #2e7d32;
+  color: #fff;
+}
+
+/* Фон нечётных и чётных строк различается */
+.data-table tbody tr:nth-child(odd) {
+  background-color: #ffffff;
+}
+
+.data-table tbody tr:nth-child(even) {
+  background-color: #e8f5e9;
+}
+
+.data-table .group-row {
+  background-color: #c8e6c9;
+  font-weight: bold;
+}
+
+/* ---------- Форма ---------- */
+input,
+textarea,
+select {
+  max-width: 100%;
+}
+
+fieldset {
+  max-width: 100%;
+}
+
+/* ---------- Подвал ---------- */
+#site-footer {
+  background-color: #1b5e20;
+  color: #fff;
+  padding-top: 16px;
+  padding-bottom: 16px;
+  text-align: center;
+}
+
+.footer-text {
+  margin: 0;
+}
+
+/* ==========================================================
+   Планшеты и десктопы (от 768px): страница как в задании 2
+   ========================================================== */
+@media screen and (min-width: 768px) {
+
+  #site-header {
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+
+  .site-title {
+    font-size: 28px;
+  }
+
+  .logo {
+    width: 60px;
+    height: 60px;
+  }
+
+  /* Меню в одну строку */
+  .menu-list {
+    flex-direction: row;
+  }
+
+  .menu-list li {
+    border-bottom: none;
+  }
+
+  .menu-link {
+    padding: 10px 20px;
+  }
+
+  /* Порядок секций как в HTML: ссылки, форма, таблица */
+  .section-links {
+    order: 1;
+  }
+
+  .section-form {
+    order: 2;
+  }
+
+  .section-table {
+    order: 3;
+  }
+
+  .section-title {
+    margin-top: 32px;
+    font-size: 24px;
+  }
+
+  ul,
+  ol {
+    padding-left: 40px;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 8px 12px;
+  }
+}
