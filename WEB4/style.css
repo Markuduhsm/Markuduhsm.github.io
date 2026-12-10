@@ -1,0 +1,38 @@
+/* Отступы, сетка, меню, таблица и форма оформлены классами Bootstrap.
+   Здесь только небольшие дополнения (Mobile First). */
+
+body {
+  background-color: #f4f6f4;
+}
+
+/* Максимальная ширина контента и меню 960px (как в задании 2) */
+.container {
+  max-width: 960px;
+}
+
+#content {
+  background-color: #fff;
+}
+
+/* Название сайта: на смартфоне компактнее */
+.site-title {
+  font-size: 1.25rem;
+}
+
+.logo {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+}
+
+/* Планшеты и десктопы */
+@media screen and (min-width: 768px) {
+  .site-title {
+    font-size: 1.75rem;
+  }
+
+  .logo {
+    width: 60px;
+    height: 60px;
+  }
+}
