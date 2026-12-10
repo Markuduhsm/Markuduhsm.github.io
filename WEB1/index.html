@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Задание 1: гиперссылки и форма</title>
+</head>
+
+<body>
+
+  <h1>Задание 1: гиперссылки и форма</h1>
+
+  <h2 id="links">Список гиперссылок</h2>
+
+  <ul>
+    <li><a href="http://kubsu.ru/">1. Абсолютная ссылка на главную kubsu.ru</a></li>
+    <li><a href="https://kubsu.ru/">2. Абсолютная ссылка на главную kubsu.ru по https</a></li>
+    <li>
+      <a href="https://kubsu.ru/">
+        3. Ссылка-изображение:
+        <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='60'%20height='60'%3E%3Crect%20width='60'%20height='60'%20fill='%23369'/%3E%3Ccircle%20cx='30'%20cy='30'%20r='20'%20fill='%23fc3'/%3E%3C/svg%3E"
+          alt="Значок-ссылка на kubsu.ru" width="60" height="60">
+      </a>
+    </li>
+    <li><a href="/about">4. Сокращённая ссылка на внутреннюю страницу</a></li>
+    <li><a href="/">5. Сокращённая ссылка на главную страницу</a></li>
+    <li><a href="#form">6. Ссылка на фрагмент текущей страницы (к форме)</a></li>
+    <li><a href="/search?q=html&amp;page=2&amp;lang=ru">7. Ссылка с тремя параметрами в URL</a></li>
+    <li><a href="/profile?id=42">8. Ссылка с параметром id в URL</a></li>
+    <li><a href="./page.html">9. Относительная ссылка на страницу в текущем каталоге</a></li>
+    <li><a href="about/page.html">10. Относительная ссылка на страницу в каталоге about</a></li>
+    <li><a href="../page.html">11. Относительная ссылка на страницу в каталоге уровнем выше</a></li>
+    <li><a href="../../page.html">12. Относительная ссылка на страницу в каталоге двумя уровнями выше</a></li>
+    <li>13. Контекстная ссылка в тексте абзаца:
+      <p>Кубанский государственный университет находится в Краснодаре, подробности можно узнать
+        <a href="https://kubsu.ru/">на официальном сайте КубГУ</a>, а также на страницах факультетов.</p>
+    </li>
+    <li><a href="https://en.wikipedia.org/wiki/HTML#History">14. Ссылка на фрагмент страницы стороннего сайта</a></li>
+    <li>
+      15. Ссылки из областей картинки (квадрат и круг):<br>
+      <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='300'%20height='150'%3E%3Crect%20width='300'%20height='150'%20fill='%23dde8f5'/%3E%3Crect%20x='10'%20y='10'%20width='130'%20height='130'%20fill='%23fca'/%3E%3Ccircle%20cx='220'%20cy='75'%20r='60'%20fill='%239c9'/%3E%3C/svg%3E"
+        alt="Картинка с двумя кликабельными областями: квадрат и круг" width="300" height="150" usemap="#shapes">
+      <map name="shapes">
+        <area shape="rect" coords="10,10,140,140" href="https://kubsu.ru/" alt="Квадрат: главная kubsu.ru">
+        <area shape="circle" coords="220,75,60" href="https://en.wikipedia.org/wiki/HTML" alt="Круг: статья об HTML">
+      </map>
+    </li>
+    <li><a href="">16. Ссылка с пустым href</a></li>
+    <li><a>17. Ссылка без href</a></li>
+    <li><a href="https://kubsu.ru/" rel="nofollow">18. Ссылка, по которой запрещён переход поисковикам</a></li>
+    <li>
+      <!--noindex-->
+      <a href="https://kubsu.ru/">19. Ссылка, запрещённая для индексации поисковиками</a>
+      <!--/noindex-->
+    </li>
+    <li><a href="ftp://user:password@ftp.example.com/files/document.txt">21. Ссылка на файл на FTP-сервере с авторизацией</a></li>
+  </ul>
+
+  <h2>Нумерованный список ссылок с подписями title</h2>
+
+  <ol>
+    <li><a href="https://kubsu.ru/" title="Главная страница КубГУ">КубГУ</a></li>
+    <li><a href="https://developer.mozilla.org/ru/" title="Документация по веб-технологиям">MDN Web Docs</a></li>
+    <li><a href="https://validator.w3.org/" title="Проверка HTML-разметки">W3C Validator</a></li>
+  </ol>
+
+  <h2>Форма</h2>
+
+  <form id="form" action="/" method="POST">
+
+    <p>
+      <label for="fio">ФИО:</label><br>
+      <input id="fio" name="fio" type="text" placeholder="Иванов Иван Иванович">
+    </p>
+
+    <p>
+      <label for="phone">Телефон:</label><br>
+      <input id="phone" name="phone" type="tel" placeholder="+7 900 000-00-00">
+    </p>
+
+    <p>
+      <label for="email">E-mail:</label><br>
+      <input id="email" name="email" type="email" placeholder="name@example.com">
+    </p>
+
+    <p>
+      <label for="birthdate">Дата рождения:</label><br>
+      <input id="birthdate" name="birthdate" type="date">
+    </p>
+
+    <fieldset>
+      <legend>Пол:</legend>
+      <label><input type="radio" name="gender" value="male"> Мужской</label>
+      <label><input type="radio" name="gender" value="female"> Женский</label>
+    </fieldset>
+
+    <p>
+      <label for="languages">Любимый язык программирования:</label><br>
+      <select id="languages" name="languages[]" multiple size="11">
+        <option value="Pascal">Pascal</option>
+        <option value="C">C</option>
+        <option value="C++">C++</option>
+        <option value="JavaScript">JavaScript</option>
+        <option value="PHP">PHP</option>
+        <option value="Python">Python</option>
+        <option value="Java">Java</option>
+        <option value="Haskel">Haskel</option>
+        <option value="Clojure">Clojure</option>
+        <option value="Prolog">Prolog</option>
+        <option value="Scala">Scala</option>
+      </select>
+    </p>
+
+    <p>
+      <label for="bio">Биография:</label><br>
+      <textarea id="bio" name="bio" rows="6" cols="40"></textarea>
+    </p>
+
+    <p>
+      <label><input type="checkbox" name="contract"> С контрактом ознакомлен(а)</label>
+    </p>
+
+    <p>
+      <input type="submit" value="Сохранить">
+    </p>
+
+  </form>
+
+</body>
+
+</html>
