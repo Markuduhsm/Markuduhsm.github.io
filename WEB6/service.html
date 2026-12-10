@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Задание 6: калькулятор стоимости услуги</title>
+  <link rel="stylesheet" href="calculator.css">
+  <script src="service.js" defer></script>
+</head>
+
+<body>
+
+  <header id="site-header">
+    <div class="container">
+      <h1 class="site-title">Калькулятор стоимости услуги</h1>
+      <img class="logo" src="logo.svg" alt="Логотип сайта: буква Б" width="60" height="60">
+    </div>
+  </header>
+
+  <nav id="main-menu" class="container">
+    <ul class="menu-list">
+      <li><a class="menu-link" href="index.html">На главную</a></li>
+      <li><a class="menu-link" href="calculator.html">Калькулятор заказа</a></li>
+      <li><a class="menu-link" href="service.html">Калькулятор услуги</a></li>
+    </ul>
+  </nav>
+
+  <main id="content" class="container">
+    <h2>Рассчитать стоимость услуги</h2>
+
+    <form id="calc-form" action="#" method="get">
+
+      <fieldset>
+        <legend>Тип услуги:</legend>
+        <p class="check">
+          <label><input type="radio" name="serviceType" value="1" checked> Консультация — 1 000 ₽</label>
+        </p>
+        <p class="check">
+          <label><input type="radio" name="serviceType" value="2"> Разработка сайта — 5 000 ₽</label>
+        </p>
+        <p class="check">
+          <label><input type="radio" name="serviceType" value="3"> Техническая поддержка — 3 000 ₽</label>
+        </p>
+      </fieldset>
+
+      <p class="field">
+        <label for="quantity">Количество:</label>
+        <input id="quantity" name="quantity" type="text" inputmode="numeric" autocomplete="off" value="1">
+        <span id="quantity-error" class="error" role="alert"></span>
+      </p>
+
+      <p id="option-block" class="field hidden">
+        <label for="option">Пакет:</label>
+        <select id="option" name="option">
+          <option value="basic">Базовый (+0 ₽)</option>
+          <option value="standard">Стандартный (+2 000 ₽)</option>
+          <option value="premium">Премиум (+5 000 ₽)</option>
+        </select>
+      </p>
+
+      <p id="property-block" class="check hidden">
+        <label><input type="checkbox" name="urgent"> Срочное выполнение (+1 500 ₽)</label>
+      </p>
+
+    </form>
+
+    <p id="price" class="result" role="status"></p>
+  </main>
+
+  <footer id="site-footer">
+    <div class="container">
+      <p class="footer-text">&copy; Марчук Богдан, 2026</p>
+    </div>
+  </footer>
+
+</body>
+
+</html>
