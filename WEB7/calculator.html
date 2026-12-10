@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Задание 5: калькулятор стоимости заказа</title>
+  <link rel="stylesheet" href="calculator.css">
+  <script src="calculator.js" defer></script>
+</head>
+
+<body>
+
+  <header id="site-header">
+    <div class="container">
+      <h1 class="site-title">Калькулятор стоимости заказа</h1>
+      <img class="logo" src="logo.svg" alt="Логотип сайта: буква Б" width="60" height="60">
+    </div>
+  </header>
+
+  <nav id="main-menu" class="container">
+    <ul class="menu-list">
+      <li><a class="menu-link" href="index.html">На главную</a></li>
+      <li><a class="menu-link" href="calculator.html">Калькулятор заказа</a></li>
+      <li><a class="menu-link" href="service.html">Калькулятор услуги</a></li>
+      <li><a class="menu-link" href="gallery.html">Галерея</a></li>
+    </ul>
+  </nav>
+
+  <main id="content" class="container">
+    <h2>Рассчитать стоимость</h2>
+
+    <form id="calc-form" action="#" method="get">
+
+      <p class="field">
+        <label for="product">Товар:</label>
+        <select id="product" name="product">
+          <option value="800" data-name="Компьютерная мышь">Компьютерная мышь — 800 ₽</option>
+          <option value="1500" data-name="Клавиатура">Клавиатура — 1 500 ₽</option>
+          <option value="12000" data-name="Монитор">Монитор — 12 000 ₽</option>
+          <option value="65000" data-name="Ноутбук">Ноутбук — 65 000 ₽</option>
+        </select>
+      </p>
+
+      <p class="field">
+        <label for="quantity">Количество:</label>
+        <input id="quantity" name="quantity" type="text" inputmode="numeric" autocomplete="off" value="1">
+        <span id="quantity-error" class="error" role="alert"></span>
+      </p>
+
+      <p>
+        <button id="calc-button" type="submit">Посчитать стоимость</button>
+      </p>
+
+    </form>
+
+    <p id="result" class="result hidden" role="status"></p>
+  </main>
+
+  <footer id="site-footer">
+    <div class="container">
+      <p class="footer-text">&copy; Марчук Богдан, 2026</p>
+    </div>
+  </footer>
+
+</body>
+
+</html>
