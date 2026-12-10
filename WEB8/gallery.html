@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Задание 7: галерея-слайдер</title>
+  <link rel="stylesheet" href="gallery.css">
+  <script src="gallery.js" defer></script>
+</head>
+
+<body>
+
+  <header id="site-header">
+    <div class="container">
+      <h1 class="site-title">Галерея изображений</h1>
+      <img class="logo" src="logo.svg" alt="Логотип сайта: буква Б" width="60" height="60">
+    </div>
+  </header>
+
+  <nav id="main-menu" class="container">
+    <ul class="menu-list">
+      <li><a class="menu-link" href="index.html">На главную</a></li>
+      <li><a class="menu-link" href="calculator.html">Калькулятор заказа</a></li>
+      <li><a class="menu-link" href="service.html">Калькулятор услуги</a></li>
+      <li><a class="menu-link" href="gallery.html">Галерея</a></li>
+      <li><a class="menu-link" href="feedback.html">Обратная связь</a></li>
+    </ul>
+  </nav>
+
+  <main id="content" class="container">
+    <h2>Слайдер из восьми изображений</h2>
+
+    <section id="gallery" class="gallery" aria-label="Галерея изображений">
+
+      <button class="arrow arrow-prev" type="button" aria-label="Назад">
+        <svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M15 5 L8 12 L15 19" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+
+      <div class="viewport">
+        <ul class="track">
+          <li class="slide">
+            <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='400'%20height='300'%20viewBox='0%200%20400%20300'%3E%3Crect%20width='400'%20height='300'%20fill='%23e57373'/%3E%3Ccircle%20cx='320'%20cy='70'%20r='50'%20fill='%23fff'%20fill-opacity='.35'/%3E%3Crect%20x='-20'%20y='210'%20width='460'%20height='110'%20fill='%23000'%20fill-opacity='.12'%20transform='rotate(-8%20200%20260)'/%3E%3Ctext%20x='200'%20y='190'%20font-size='120'%20text-anchor='middle'%20fill='%23fff'%20font-family='Arial,sans-serif'%20font-weight='bold'%3E1%3C/text%3E%3C/svg%3E" alt="Изображение 1" width="400" height="300">
+          </li>
+          <li class="slide">
+            <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='400'%20height='300'%20viewBox='0%200%20400%20300'%3E%3Crect%20width='400'%20height='300'%20fill='%23f06292'/%3E%3Ccircle%20cx='320'%20cy='70'%20r='50'%20fill='%23fff'%20fill-opacity='.35'/%3E%3Crect%20x='-20'%20y='210'%20width='460'%20height='110'%20fill='%23000'%20fill-opacity='.12'%20transform='rotate(-8%20200%20260)'/%3E%3Ctext%20x='200'%20y='190'%20font-size='120'%20text-anchor='middle'%20fill='%23fff'%20font-family='Arial,sans-serif'%20font-weight='bold'%3E2%3C/text%3E%3C/svg%3E" alt="Изображение 2" width="400" height="300">
+          </li>
+          <li class="slide">
+            <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='400'%20height='300'%20viewBox='0%200%20400%20300'%3E%3Crect%20width='400'%20height='300'%20fill='%23ba68c8'/%3E%3Ccircle%20cx='320'%20cy='70'%20r='50'%20fill='%23fff'%20fill-opacity='.35'/%3E%3Crect%20x='-20'%20y='210'%20width='460'%20height='110'%20fill='%23000'%20fill-opacity='.12'%20transform='rotate(-8%20200%20260)'/%3E%3Ctext%20x='200'%20y='190'%20font-size='120'%20text-anchor='middle'%20fill='%23fff'%20font-family='Arial,sans-serif'%20font-weight='bold'%3E3%3C/text%3E%3C/svg%3E" alt="Изображение 3" width="400" height="300">
+          </li>
+          <li class="slide">
+            <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='400'%20height='300'%20viewBox='0%200%20400%20300'%3E%3Crect%20width='400'%20height='300'%20fill='%237986cb'/%3E%3Ccircle%20cx='320'%20cy='70'%20r='50'%20fill='%23fff'%20fill-opacity='.35'/%3E%3Crect%20x='-20'%20y='210'%20width='460'%20height='110'%20fill='%23000'%20fill-opacity='.12'%20transform='rotate(-8%20200%20260)'/%3E%3Ctext%20x='200'%20y='190'%20font-size='120'%20text-anchor='middle'%20fill='%23fff'%20font-family='Arial,sans-serif'%20font-weight='bold'%3E4%3C/text%3E%3C/svg%3E" alt="Изображение 4" width="400" height="300">
+          </li>
+          <li class="slide">
+            <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='400'%20height='300'%20viewBox='0%200%20400%20300'%3E%3Crect%20width='400'%20height='300'%20fill='%234fc3f7'/%3E%3Ccircle%20cx='320'%20cy='70'%20r='50'%20fill='%23fff'%20fill-opacity='.35'/%3E%3Crect%20x='-20'%20y='210'%20width='460'%20height='110'%20fill='%23000'%20fill-opacity='.12'%20transform='rotate(-8%20200%20260)'/%3E%3Ctext%20x='200'%20y='190'%20font-size='120'%20text-anchor='middle'%20fill='%23fff'%20font-family='Arial,sans-serif'%20font-weight='bold'%3E5%3C/text%3E%3C/svg%3E" alt="Изображение 5" width="400" height="300">
+          </li>
+          <li class="slide">
+            <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='400'%20height='300'%20viewBox='0%200%20400%20300'%3E%3Crect%20width='400'%20height='300'%20fill='%234db6ac'/%3E%3Ccircle%20cx='320'%20cy='70'%20r='50'%20fill='%23fff'%20fill-opacity='.35'/%3E%3Crect%20x='-20'%20y='210'%20width='460'%20height='110'%20fill='%23000'%20fill-opacity='.12'%20transform='rotate(-8%20200%20260)'/%3E%3Ctext%20x='200'%20y='190'%20font-size='120'%20text-anchor='middle'%20fill='%23fff'%20font-family='Arial,sans-serif'%20font-weight='bold'%3E6%3C/text%3E%3C/svg%3E" alt="Изображение 6" width="400" height="300">
+          </li>
+          <li class="slide">
+            <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='400'%20height='300'%20viewBox='0%200%20400%20300'%3E%3Crect%20width='400'%20height='300'%20fill='%23aed581'/%3E%3Ccircle%20cx='320'%20cy='70'%20r='50'%20fill='%23fff'%20fill-opacity='.35'/%3E%3Crect%20x='-20'%20y='210'%20width='460'%20height='110'%20fill='%23000'%20fill-opacity='.12'%20transform='rotate(-8%20200%20260)'/%3E%3Ctext%20x='200'%20y='190'%20font-size='120'%20text-anchor='middle'%20fill='%23fff'%20font-family='Arial,sans-serif'%20font-weight='bold'%3E7%3C/text%3E%3C/svg%3E" alt="Изображение 7" width="400" height="300">
+          </li>
+          <li class="slide">
+            <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='400'%20height='300'%20viewBox='0%200%20400%20300'%3E%3Crect%20width='400'%20height='300'%20fill='%23ffb74d'/%3E%3Ccircle%20cx='320'%20cy='70'%20r='50'%20fill='%23fff'%20fill-opacity='.35'/%3E%3Crect%20x='-20'%20y='210'%20width='460'%20height='110'%20fill='%23000'%20fill-opacity='.12'%20transform='rotate(-8%20200%20260)'/%3E%3Ctext%20x='200'%20y='190'%20font-size='120'%20text-anchor='middle'%20fill='%23fff'%20font-family='Arial,sans-serif'%20font-weight='bold'%3E8%3C/text%3E%3C/svg%3E" alt="Изображение 8" width="400" height="300">
+          </li>
+        </ul>
+      </div>
+
+      <button class="arrow arrow-next" type="button" aria-label="Вперёд">
+        <svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M9 5 L16 12 L9 19" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+
+    </section>
+
+    <div class="pager">
+      <div id="pager-dots" class="pager-dots"></div>
+      <p id="pager-status" class="pager-status" role="status"></p>
+    </div>
+  </main>
+
+  <footer id="site-footer">
+    <div class="container">
+      <p class="footer-text">&copy; Марчук Богдан, 2026</p>
+    </div>
+  </footer>
+
+</body>
+
+</html>
