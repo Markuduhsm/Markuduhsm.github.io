@@ -1,6 +1,4 @@
-// Адрес приёма данных формы. Подставьте свой:
-//   formcarry.com: https://formcarry.com/s/ВАШ_ID_ФОРМЫ
-//   slapform.com:  https://api.slapform.com/ВАША_ПОЧТА
+/*global FormData, URLSearchParams, document, fetch, window */
 const FORM_ENDPOINT = "https://formcarry.com/s/7yCJNeamyJG";
 
 const STORAGE_KEY = "feedbackForm";
@@ -10,7 +8,6 @@ const TEXT_FIELDS = ["fio", "email", "phone", "organization", "message"];
 const MSG_SUCCESS = "Спасибо! Ваше сообщение отправлено.";
 const MSG_ERROR = "Не удалось отправить сообщение. Попробуйте ещё раз.";
 const MSG_NETWORK = "Ошибка сети. Проверьте соединение и повторите попытку.";
-const MSG_SETUP = "Форма не подключена к серверу: укажите FORM_ENDPOINT.";
 
 function loadValues() {
     try {
@@ -36,16 +33,8 @@ function clearValues() {
     }
 }
 
-// Успех определяется по-разному у разных сервисов:
-// formcarry: {"status": "success"}, slapform: {"meta": {"status": "success"}}
 function isSuccess(response, data) {
-    if (!response.ok) {
-        return false;
-    }
-    if (data.meta !== undefined) {
-        return data.meta.status === "success";
-    }
-    return data.status === "success";
+    return response.ok && (data.code === 200 || data.status === "success");
 }
 
 function initFeedback() {
@@ -53,7 +42,6 @@ function initFeedback() {
     const form = document.getElementById("feedback-form");
     const openButton = document.getElementById("open-feedback");
     const closeButton = document.getElementById("close-feedback");
-    const submitButton = document.getElementById("submit-feedback");
     const status = document.getElementById("form-status");
 
     function showStatus(text, kind) {
@@ -133,16 +121,14 @@ function initFeedback() {
     function sendForm(event) {
         event.preventDefault();
 
-        if (FORM_ENDPOINT.indexOf("YOUR_FORM_ID") !== -1) {
-            showStatus(MSG_SETUP, "error");
-            return;
-        }
-
-        submitButton.disabled = true;
+        const body = new URLSearchParams(new FormData(form));
+        Array.from(form.elements).forEach(function (control) {
+            control.disabled = true;
+        });
         showStatus("Отправка…", "info");
 
         fetch(FORM_ENDPOINT, {
-            "body": new URLSearchParams(new FormData(form)),
+            "body": body,
             "headers": {"Accept": "application/json"},
             "method": "POST"
         }).then(function (response) {
@@ -162,7 +148,9 @@ function initFeedback() {
         }).catch(function () {
             showStatus(MSG_NETWORK, "error");
         }).finally(function () {
-            submitButton.disabled = false;
+            Array.from(form.elements).forEach(function (control) {
+                control.disabled = false;
+            });
         });
     }
 
@@ -192,3 +180,4 @@ function initFeedback() {
 }
 
 window.addEventListener("DOMContentLoaded", initFeedback);
+

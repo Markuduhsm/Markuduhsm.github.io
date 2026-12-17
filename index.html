@@ -6,6 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Задание 2: шапка, меню, таблица и подвал</title>
   <link rel="stylesheet" href="style.css">
+  <style>
+    .input-error { display: none; color: #b42318; font-size: 13px; line-height: 1.2; }
+    input[aria-describedby]:invalid:not(:placeholder-shown) { outline: 2px solid #b42318; }
+    input:invalid:not(:placeholder-shown) + .input-error { display: block; margin-top: 3px; }
+  </style>
 </head>
 
 <body>
@@ -90,17 +95,20 @@
 
         <p>
           <label for="fio">ФИО:</label><br>
-          <input id="fio" name="fio" type="text" placeholder="Иванов Иван Иванович">
+          <input id="fio" name="fio" type="text" placeholder="Иванов Иван Иванович" pattern=" *\p{L}+(?:[ '’\-]+\p{L}+)* *" title="Только буквы, пробелы, дефис и апостроф" aria-describedby="fio-error">
+          <small class="input-error" id="fio-error" role="alert">Только буквы, пробелы, дефис и апостроф</small>
         </p>
 
         <p>
           <label for="phone">Телефон:</label><br>
-          <input id="phone" name="phone" type="tel" placeholder="+7 900 000-00-00">
+          <input id="phone" name="phone" type="tel" placeholder="+7 900 000-00-00" pattern="(?=(?:\D*[0-9]){7,15}\D*$)\+?(?:[0-9]+[ \-]?)?(?:\([0-9]+\) ?)?[0-9]+(?:[ \-][0-9]+)*" title="7–15 цифр, например +7 900 000-00-00" aria-describedby="phone-error">
+          <small class="input-error" id="phone-error" role="alert">7–15 цифр, например +7 900 000-00-00</small>
         </p>
 
         <p>
           <label for="email">E-mail:</label><br>
-          <input id="email" name="email" type="email" placeholder="name@example.com">
+          <input id="email" name="email" type="email" placeholder="name@example.com" pattern=".+@.+\..+" title="Пример адреса — name@example.com" aria-describedby="email-error">
+          <small class="input-error" id="email-error" role="alert">Пример адреса — name@example.com</small>
         </p>
 
         <p>

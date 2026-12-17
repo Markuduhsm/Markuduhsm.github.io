@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Задание 8 — Обратная связь</title>
+  <link rel="stylesheet" href="feedback.css">
+  <script src="feedback.js" defer></script>
+  <style>
+    .input-error { display: none; color: #b42318; font-size: 13px; line-height: 1.2; }
+    input[aria-describedby]:invalid:not(:placeholder-shown) { outline: 2px solid #b42318; }
+    input:invalid:not(:placeholder-shown) + .input-error { display: block; margin-top: 3px; }
+  </style>
+</head>
+
+<body>
+
+  <header id="site-header">
+    <div class="container">
+      <h1 class="site-title">Веб-интерфейсы: лабораторные работы</h1>
+      <img class="logo" src="logo.svg" alt="Логотип сайта: буква Б" width="60" height="60">
+    </div>
+  </header>
+
+  <nav id="main-menu" class="container">
+    <ul class="menu-list">
+      <li><a class="menu-link" href="index.html">На главную</a></li>
+      <li><a class="menu-link" href="calculator.html">Калькулятор заказа</a></li>
+      <li><a class="menu-link" href="service.html">Калькулятор услуги</a></li>
+      <li><a class="menu-link" href="gallery.html">Галерея</a></li>
+      <li><a class="menu-link" href="feedback.html" aria-current="page">Обратная связь</a></li>
+    </ul>
+  </nav>
+
+  <main id="content" class="container">
+    <section class="intro">
+      <div>
+        <strong>Задание 08</strong>
+        <h2>Обратная связь</h2>
+        <p>Задайте вопрос или предложите улучшение сайта.</p>
+        <button class="button" id="open-feedback" aria-haspopup="dialog">Написать сообщение</button>
+      </div>
+      <svg viewBox="0 0 240 180" aria-hidden="true">
+        <circle cx="120" cy="90" r="88" fill="#d8efdf"/>
+        <path fill="#146343" d="M32 68 120 9l88 59v95H32z"/>
+        <rect x="54" y="33" width="132" height="114" rx="8" fill="white"/>
+        <path stroke="#78b994" stroke-width="7" stroke-linecap="round" d="M78 56h47M78 75h84M78 94h58"/>
+        <path fill="#4ca978" d="M32 68l88 55 88-55v95H32z"/>
+        <path fill="#29855b" d="M32 163l88-56 88 56z"/>
+      </svg>
+    </section>
+  </main>
+
+  <dialog class="popup" id="feedback-dialog" aria-labelledby="dialog-title">
+    <div class="popup-head">
+      <h2 class="popup-title" id="dialog-title">Обратная связь</h2>
+      <button class="popup-close" id="close-feedback" aria-label="Закрыть">×</button>
+    </div>
+    <form id="feedback-form" method="post">
+      <div class="pair">
+        <div class="field">
+          <label for="fio">ФИО</label>
+          <input id="fio" name="fio" autocomplete="name" required placeholder="Иван Иванов" pattern=" *\p{L}+(?:[ '’\-]+\p{L}+)* *" title="Только буквы, пробелы, дефис и апостроф" aria-describedby="fio-error">
+          <small class="input-error" id="fio-error" role="alert">Только буквы, пробелы, дефис и апостроф</small>
+        </div>
+        <div class="field">
+          <label for="organization">Организация</label>
+          <input id="organization" name="organization" autocomplete="organization">
+        </div>
+      </div>
+      <div class="pair">
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required placeholder="name@example.com" pattern=".+@.+\..+" title="Пример адреса — name@example.com" aria-describedby="email-error">
+          <small class="input-error" id="email-error" role="alert">Пример адреса — name@example.com</small>
+        </div>
+        <div class="field">
+          <label for="phone">Телефон</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" required placeholder="+7 900 000-00-00" pattern="(?=(?:\D*[0-9]){7,15}\D*$)\+?(?:[0-9]+[ \-]?)?(?:\([0-9]+\) ?)?[0-9]+(?:[ \-][0-9]+)*" title="7–15 цифр, например +7 900 000-00-00" aria-describedby="phone-error">
+          <small class="input-error" id="phone-error" role="alert">7–15 цифр, например +7 900 000-00-00</small>
+        </div>
+      </div>
+      <div class="field">
+        <label for="message">Сообщение</label>
+        <textarea id="message" name="message" rows="2" required></textarea>
+      </div>
+      <label class="consent">
+        <input type="checkbox" name="consent" required>
+        Согласен с политикой обработки персональных данных
+      </label>
+      <p class="form-status" id="form-status" role="status"></p>
+      <div class="actions"><button class="button" id="submit-feedback">Отправить</button></div>
+    </form>
+  </dialog>
+  <footer id="site-footer"><p class="footer-text">© Марчук Богдан, 2026</p></footer>
+</body>
+</html>
