@@ -62,7 +62,7 @@ body {
   margin: 0;
   padding: 0;
   list-style: none;
-  background-color: #296442;
+  background-color: #66bb6a;
 }
 
 .menu-link {
@@ -74,7 +74,7 @@ body {
 }
 
 .menu-link:hover {
-  background-color: #163e2b;
+  background-color: #43a047;
 }
 
 /* Содержимое */
@@ -266,19 +266,18 @@ body {
   padding: clamp(20px, 5vw, 56px);
   margin: 24px auto;
   border-radius: 18px;
-  background: #eff8f2;
-  color: #163e2b;
+  background: #eef7ee;
+  color: #1b5e20;
 }
 .intro strong { text-transform: uppercase; letter-spacing: 2px; font-size: 13px; }
 .intro h2 { font-size: clamp(26px, 5vw, 44px); margin: 8px 0; line-height: 1.15; }
 .intro p { margin: 0 0 24px; }
-.intro svg { width: min(45vw, 220px); margin: auto; }
-.button { border-radius: 8px; background: #186944; }
-[aria-current] { background: #163e2b; }
+.intro img { width: min(36vw, 160px); height: auto; margin: auto; }
+.button { border-radius: 8px; }
 .field input, .field textarea { display: block; }
 .field { min-width: 0; }
 .consent { display: flex; align-items: center; gap: 6px; }
-.consent input { accent-color: #186944; }
+.consent input { accent-color: #2e7d32; }
 body:has(dialog[open]) { overflow: hidden; }
 @media (max-height: 610px), (min-width: 440px) {
   .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
