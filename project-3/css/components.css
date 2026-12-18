@@ -1,0 +1,349 @@
+.card {
+  background: white;
+  border-radius: 5px;
+  box-shadow: var(--shadow);
+  position: relative;
+  text-align: left;
+}
+.btn {
+  display: block;
+  border: 1px solid var(--accent);
+  border-radius: 5px;
+  margin-inline: auto;
+  max-width: 100%;
+  text-align: center;
+  text-transform: uppercase;
+  line-height: 1.5;
+  font-size: 0.75rem;
+  padding: 17px 12px;
+  color: var(--accent);
+}
+.hot,
+.btn:hover,
+.btn:focus-visible {
+  background: var(--accent);
+  color: white;
+}
+.hot:hover {
+  background: #ca331f;
+}
+.marker {
+  border-left: 3px solid var(--accent);
+  padding: 4px 0 12px 15px;
+  color: #fffb;
+  min-height: 100%;
+}
+.pic {
+  width: min(136px, 100%);
+  background: url(../resources/backgrounds/icon-bg.svg) 0 100% no-repeat;
+  margin-bottom: 20px;
+}
+.pic img {
+  margin-left: auto;
+}
+.toolbar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 50px;
+  background: #000;
+  padding: 0 12px 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 20;
+}
+.toolbar img {
+  width: 154px;
+}
+.toolbar > button {
+  padding: 10px 0 10px 12px;
+}
+.toolbar i {
+  display: block;
+  width: 22px;
+  border-top: 2px solid #888;
+  margin: 4px 0;
+}
+.toolbar > ul {
+  display: none;
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  width: 100%;
+  max-height: calc(100dvh - 50px);
+  overflow-y: auto;
+  background: black;
+}
+.toolbar > button[aria-expanded="true"] + ul {
+  display: block;
+}
+.toolbar li a,
+.toolbar li button {
+  display: block;
+  border-top: 1px solid #312a2a;
+  width: 100%;
+  padding: 11px 20px;
+  font-size: 0.75rem;
+  line-height: 16px;
+  text-align: left;
+  text-transform: uppercase;
+}
+.toolbar li button:after {
+  content: "";
+  display: inline-block;
+  vertical-align: sub;
+  border: 4px solid transparent;
+  border-top-color: currentColor;
+  margin-left: 6px;
+}
+.toolbar li li a {
+  padding-left: 36px;
+}
+.toolbar > ul > li:first-child a,
+.toolbar li a:hover {
+  color: var(--accent);
+}
+.viewer {
+  border: 1px solid #e6e6e6;
+  padding: 30px 15px;
+  max-width: 980px;
+  margin: auto;
+  box-shadow: 0 14px 70px #0002;
+}
+.viewer:before,
+.viewer:after {
+  content: "";
+  position: absolute;
+  inset: -16px 6% 40%;
+  z-index: -1;
+  box-shadow: var(--shadow);
+  border: 1px solid #0001;
+  border-radius: 5px;
+}
+.viewer:after {
+  inset: -30px 13% 50%;
+}
+.stack {
+  position: relative;
+  touch-action: pan-y;
+}
+.stack article {
+  padding: 6px 15px 25px;
+  font-size: 0.875rem;
+  line-height: 1.21;
+  overflow-wrap: anywhere;
+  transition: opacity 0.32s ease;
+}
+.stack article[inert] {
+  opacity: 0;
+  position: absolute;
+  top: 0;
+  width: 100%;
+  max-height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+.stack p {
+  margin: 40px 0 25px;
+  font-weight: bold;
+  color: var(--blue);
+}
+.stack footer {
+  color: var(--muted);
+}
+.stack a {
+  color: var(--blue);
+  text-decoration: underline;
+}
+.counter {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #ccc;
+  font-size: 1.75rem;
+  color: #ddd;
+}
+.counter,
+.counter b {
+  font-weight: 400;
+}
+.counter button {
+  width: 44px;
+  height: 44px;
+}
+.counter button:before {
+  content: "";
+  display: inline-block;
+  border: solid var(--blue);
+  border-width: 0 1px 1px 0;
+  width: 21px;
+  height: 21px;
+  transform: rotate(135deg);
+}
+.counter button + span + button:before {
+  transform: rotate(-45deg);
+}
+.counter button:hover:before {
+  border-color: var(--accent);
+}
+.field {
+  margin-bottom: 8px;
+}
+.field > * {
+  width: 100%;
+  display: block;
+  background: transparent;
+  border: 1px solid #fff5;
+  border-radius: 5px;
+  min-height: 54px;
+  padding: 15px 24px;
+}
+.field textarea {
+  height: 154px;
+  resize: vertical;
+}
+.field ::placeholder {
+  color: white;
+  opacity: 1;
+}
+.accept {
+  display: flex;
+  gap: 12px;
+  align-items: start;
+  margin: 12px 0 20px;
+  font-size: 0.75rem;
+}
+.accept a,
+.accept sup {
+  color: var(--accent);
+}
+.accept input {
+  flex-shrink: 0;
+  margin: 0;
+  width: 24px;
+  height: 24px;
+  accent-color: var(--accent);
+  color-scheme: dark;
+}
+form .btn {
+  width: 100%;
+}
+output {
+  display: block;
+  margin-top: 8px;
+}
+@media (min-width: 64rem) {
+  .pic {
+    margin-left: -55px;
+  }
+  .toolbar {
+    position: relative;
+    padding: 0;
+    justify-content: flex-start;
+    background: none;
+    height: 26px;
+  }
+  .toolbar img {
+    width: 174px;
+  }
+  .toolbar > button {
+    display: none;
+  }
+  .toolbar > ul {
+    display: flex;
+    position: static;
+    background: none;
+    overflow: visible;
+    margin: 10px 0 0 min(5vw, 76px);
+    gap: min(2vw, 30px);
+  }
+  .toolbar li {
+    position: relative;
+  }
+  .toolbar li button,
+  .toolbar li a {
+    padding: 5px 0;
+    border: 0;
+    border-bottom: 3px solid transparent;
+  }
+  .toolbar > ul > li:first-child a,
+  .toolbar li a:hover,
+  .toolbar li button[aria-expanded="true"] {
+    color: white;
+    border-color: var(--accent);
+  }
+  .toolbar ul ul {
+    position: absolute;
+    top: 100%;
+    width: 221px;
+    padding: 10px 0;
+    background: var(--accent);
+  }
+  .toolbar li li a {
+    border: 0;
+    padding: 3.5px 21px;
+  }
+  .toolbar li li a:hover {
+    background: #d13018;
+  }
+  .viewer {
+    display: flex;
+    padding: 65px 0;
+  }
+  .viewer:before {
+    top: -40px;
+  }
+  .viewer:after {
+    top: -70px;
+  }
+  .stack {
+    width: 66.5%;
+  }
+  .stack article {
+    padding: 15px 9% 12px 19.5%;
+  }
+  .counter {
+    width: 33.5%;
+    padding: 0;
+    border: 0;
+    border-left: 1px solid #ccc;
+  }
+}
+@media (min-width: 64rem) and (max-width: 78rem) {
+  .pic {
+    margin-left: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stack article {
+    transition: none;
+  }
+}
+
+form input[type="checkbox"] {
+  appearance: none;
+  border: 2px solid #fff7;
+  border-radius: 4px;
+  padding: 0;
+  cursor: pointer;
+  background: transparent;
+}
+form input[type="checkbox"]:checked {
+  appearance: auto;
+  accent-color: #f14d34;
+}
+form button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+form output:not(:empty) {
+  display: block;
+  font-size: 14px;
+  line-height: 1.45;
+  color: white;
+  padding: 6px 0;
+}
